@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Filterable Data Table - Assignment</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Filterable Data Table</h1>
+      <p>Search and filter products easily</p>
+    </header>
+
+    <div class="controls">
+      <div class="filters">
+        <input type="text" id="searchInput" placeholder="Search by name or category..." />
+        <select id="categoryFilter">
+          <option value="all">All Categories</option>
+          <option value="Electronics">Electronics</option>
+          <option value="Clothing">Clothing</option>
+          <option value="Books">Books</option>
+          <option value="Home">Home & Garden</option>
+          <option value="Sports">Sports</option>
+        </select>
+        <select id="priceFilter">
+          <option value="all">All Prices</option>
+          <option value="0-1000">PKR 0 - 1,000</option>
+          <option value="1000-10000">PKR 1,000 - 10,000</option>
+          <option value="10000-50000">PKR 10,000 - 50,000</option>
+          <option value="50000+">PKR 50,000+</option>
+        </select>
+        <button id="clearBtn">Clear Filters</button>
+        <button id="addBtn" class="add-btn">Add New Item</button>
+        <button id="exportBtn" class="export-btn">Export Data</button>
+      </div>
+      
+      <div class="stats">
+        <span>Total Items: <strong id="totalCount">0</strong></span>
+        <span>Showing: <strong id="filteredCount">0</strong></span>
+        <span>Total Value: <strong id="totalValue">PKR 0</strong></span>
+        <span>Average: <strong id="avgPrice">PKR 0</strong></span>
+      </div>
+    </div>
+
+    <div class="table-wrapper">
+      <table id="dataTable">
+        <thead>
+          <tr>
+            <th onclick="sortTable('name')">Product Name <span class="sort-icon">↕</span></th>
+            <th onclick="sortTable('category')">Category <span class="sort-icon">↕</span></th>
+            <th onclick="sortTable('price')">Price (PKR) <span class="sort-icon">↕</span></th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="tableBody">
+          <!-- Rows added dynamically -->
+        </tbody>
+      </table>
+      
+      <div id="noResults" class="no-results" style="display: none;">
+        <h3>No Results Found</h3>
+        <p>Try adjusting your search criteria or add new items</p>
+      </div>
+    </div>
+
+    <!-- Add Item Modal -->
+    <div id="addModal" class="modal" style="display: none;">
+      <div class="modal-content">
+        <span class="close" onclick="closeModal()">&times;</span>
+        <h2>Add New Product</h2>
+        <form id="addForm">
+          <input type="text" id="newName" placeholder="Product Name" required>
+          <select id="newCategory" required>
+            <option value="">Select Category</option>
+            <option value="Electronics">Electronics</option>
+            <option value="Clothing">Clothing</option>
+            <option value="Books">Books</option>
+            <option value="Home">Home & Garden</option>
+            <option value="Sports">Sports</option>
+          </select>
+          <input type="number" id="newPrice" placeholder="Price (PKR)" min="1" required>
+          <div class="form-buttons">
+            <button type="submit" class="submit-btn">Add Product</button>
+            <button type="button" onclick="closeModal()" class="cancel-btn">Cancel</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+  
+  <footer class="assignment-info">
+    <p><strong>Student Assignment:</strong> Interactive Data Table </p>
+    <p><strong>Name: </strong> Abdullah</p>
+    <p><strong>Submission Date:</strong> november 1, 2025</p>
+    <p><strong>sir:</strong> Talal ahmed</p>
+  </footer>
+</body>
+</html>
